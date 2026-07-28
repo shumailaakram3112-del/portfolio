@@ -97,6 +97,257 @@ body {
   transform: translateX(4px);
 }
 
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.card-live-link {
+  color: #a0a0a0;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.card-live-link:hover {
+  color: #f0f0f0;
+  text-decoration: underline;
+}
+
+/* ---------- Modal overlay ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 7, 12, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 100;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  background: #14161f;
+  border: 1px solid #2a2d3a;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 960px;
+  height: min(85vh, 720px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #2a2d3a;
+}
+
+.modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.modal-icon {
+  font-size: 1.5rem;
+}
+
+.modal-title-wrap h2 {
+  font-size: 1.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.live-link {
+  color: #6c5ce7;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.live-link:hover {
+  text-decoration: underline;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: #a0a0a0;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.15rem 0.4rem;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
+  background: #23263280;
+  color: #f0f0f0;
+}
+
+/* ---------- Modal tabs ---------- */
+.modal-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.6rem 1.25rem 0;
+  border-bottom: 1px solid #2a2d3a;
+  overflow-x: auto;
+}
+
+.modal-tab {
+  background: transparent;
+  border: none;
+  color: #a0a0a0;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-tab:hover {
+  color: #f0f0f0;
+}
+
+.modal-tab.active {
+  color: #6c5ce7;
+  border-bottom-color: #6c5ce7;
+}
+
+/* ---------- Modal body: preview + code panes ---------- */
+.modal-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.preview-pane {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: #fff;
+}
+
+.preview-pane.active {
+  display: flex;
+}
+
+.preview-pane iframe {
+  flex: 1;
+  border: none;
+  width: 100%;
+  height: 100%;
+}
+
+.code-pane {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+}
+
+.code-pane.active {
+  display: flex;
+}
+
+.code-pane-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1.25rem;
+  background: #10121a;
+  border-bottom: 1px solid #2a2d3a;
+}
+
+.code-filename {
+  font-size: 0.85rem;
+  color: #a0a0a0;
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+
+.copy-btn {
+  background: #1a1d27;
+  border: 1px solid #2a2d3a;
+  color: #f0f0f0;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.copy-btn:hover {
+  border-color: #6c5ce7;
+}
+
+.copy-btn.copied {
+  color: #4ade80;
+  border-color: #4ade80;
+}
+
+.code-block {
+  flex: 1;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #d4d4d4;
+  background: #0f1117;
+}
+
+/* ---------- Syntax highlighting ---------- */
+.tok-comment { color: #6a7280; font-style: italic; }
+.tok-string  { color: #a5d6a7; }
+.tok-keyword { color: #c792ea; }
+.tok-tag     { color: #f07178; }
+.tok-attr    { color: #ffcb6b; }
+.tok-number  { color: #f78c6c; }
+.tok-selector{ color: #f07178; }
+.tok-property{ color: #82aaff; }
+.tok-func    { color: #82aaff; }
+.tok-punct   { color: #89ddff; }
+
+/* ---------- Responsive: modal ---------- */
+@media (max-width: 700px) {
+  .modal {
+    height: 92vh;
+  }
+
+  .modal-header-actions {
+    gap: 0.5rem;
+  }
+
+  .live-link {
+    font-size: 0.8rem;
+  }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   text-align: center;

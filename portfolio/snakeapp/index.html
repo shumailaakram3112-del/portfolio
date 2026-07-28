@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nokia Snake Game</title>
+  <link rel="stylesheet" href="snake-style.css" />
+</head>
+<body>
+
+  <div class="game-container">
+    <h1>Snake Game</h1>
+
+    <!-- Score board: shows current score and best (high) score -->
+    <div class="score-board">
+      <span>Score: <span id="score">0</span></span>
+      <span>High Score: <span id="highScore">0</span></span>
+    </div>
+
+    <!-- The canvas is where we will draw the snake and the food -->
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+    <!-- This message is hidden by default. We'll show it with JS when the game ends -->
+    <div id="gameOverMessage" class="hidden">
+      <p>Game Over!</p>
+      <button id="restartBtn">Restart</button>
+    </div>
+  </div>
+
+  <!-- Our JavaScript file, loaded last so the HTML above exists before JS runs -->
+  <script src="snake-script.js"></script>
+</body>
+</html>

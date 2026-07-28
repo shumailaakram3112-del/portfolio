@@ -10,46 +10,46 @@
 
   <header class="site-header">
     <h1>My Portfolio</h1>
-    <p>A few things I've built. Click a card to open the live project.</p>
+    <p>A few things I've built. Click a card to browse its source code.</p>
   </header>
 
-  <main class="card-grid">
-
-    <!-- Replace data-url with your real Vercel deployment link -->
-    <article class="card" data-url="https://dino-app-swart.vercel.app/" tabindex="0" role="link" aria-label="Open Dino App">
-      <div class="card-icon">🦖</div>
-      <h2>Dino App</h2>
-      <p>A Chrome dino-style runner game built with HTML, CSS &amp; JavaScript.</p>
-      <span class="card-link">Visit site &rarr;</span>
-    </article>
-
-    <article class="card" data-url="https://calculator-app-mocha-ten.vercel.app/" tabindex="0" role="link" aria-label="Open Calculator">
-      <div class="card-icon">🔢</div>
-      <h2>Calculator</h2>
-      <p>A simple calculator app built with HTML, CSS &amp; JavaScript.</p>
-      <span class="card-link">Visit site &rarr;</span>
-    </article>
-
-    <article class="card" data-url="https://alarm-app-sandy.vercel.app/" tabindex="0" role="link" aria-label="Open Alarm App">
-      <div class="card-icon">⏰</div>
-      <h2>Alarm App</h2>
-      <p>An alarm clock app built with HTML, CSS &amp; JavaScript.</p>
-      <span class="card-link">Visit site &rarr;</span>
-    </article>
-
-    <article class="card" data-url="https://snake-app-beta.vercel.app/" tabindex="0" role="link" aria-label="Open Snake App">
-      <div class="card-icon">🐍</div>
-      <h2>Snake App</h2>
-      <p>A classic Snake game built with HTML, CSS &amp; JavaScript.</p>
-      <span class="card-link">Visit site &rarr;</span>
-    </article>
-
-  </main>
+  <main class="card-grid" id="cardGrid"></main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 shumaila. Built with HTML, CSS &amp; JavaScript.</p>
+    <p>&copy; 2026 shumaila . Built with HTML, CSS &amp; JavaScript.</p>
   </footer>
 
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon" id="modalIcon"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <div class="modal-header-actions">
+          <a class="live-link" id="modalLiveLink" target="_blank" rel="noopener noreferrer">Live demo &rarr;</a>
+          <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-tabs" id="modalTabs"></div>
+
+      <div class="modal-body">
+        <div class="preview-pane" id="previewPane">
+          <iframe id="previewFrame" title="Live preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+        </div>
+        <div class="code-pane" id="codePane">
+          <div class="code-pane-toolbar">
+            <span class="code-filename" id="codeFilename"></span>
+            <button class="copy-btn" id="copyCodeBtn">Copy</button>
+          </div>
+          <pre class="code-block"><code id="codeContent"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="projects-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

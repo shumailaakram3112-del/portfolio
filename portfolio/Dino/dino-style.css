@@ -1,0 +1,145 @@
+/* ==================== Page layout ==================== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #d7d7d7;
+  font-family: 'Courier New', Courier, monospace; /* blocky/retro feel */
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* ==================== The game panel ==================== */
+/* No rounded corners + a hard-edged (0-blur) offset shadow is the classic
+   "pixel art" trick — it reads as retro/8-bit instead of a modern web card. */
+.game-container {
+  background-color: #f7f7f7;
+  border: 3px solid #202020;
+  box-shadow: 6px 6px 0 #202020;
+  padding: clamp(12px, 3vw, 24px);
+  width: 100%;
+  max-width: 640px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.game-container h1 {
+  margin: 0 0 12px;
+  /* clamp(min, preferred, max) picks a font size that scales with the
+     viewport but never goes below/above these limits — this is most of
+     what makes the text responsive without a media query. */
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #202020;
+}
+
+/* ==================== Score strip ==================== */
+.score-board {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: clamp(0.75rem, 2.5vw, 1rem);
+  color: #202020;
+  background-color: #e0e0e0;
+  border: 2px solid #202020;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+
+/* ==================== The screen ==================== */
+/* This box's width is what both the canvas AND the game-over overlay
+   size themselves against, so they always match exactly. */
+.screen {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+canvas {
+  display: block;
+  width: 100%;   /* fill .screen at whatever size the viewport allows */
+  height: auto;  /* combined with only setting width, this preserves the
+                    canvas's native 600x200 (3:1) aspect ratio automatically */
+  border: 3px solid #202020;
+  background-color: #f7f7f7;
+
+  /* Our graphics are drawn as flat-color rectangles (no photos), so when
+     the browser scales the canvas up or down to fit the screen, this
+     keeps edges crisp and blocky instead of soft/blurry. */
+  image-rendering: pixelated;
+}
+
+/* ==================== Game Over overlay ==================== */
+#gameOverMessage {
+  position: absolute;
+  inset: 0; /* exactly matches .screen's box, so it lines up with the canvas */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: rgba(20, 20, 20, 0.85);
+  color: #ffffff;
+}
+
+#gameOverMessage p {
+  margin: 0;
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#restartBtn {
+  font-family: inherit;
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border: 2px solid #202020;
+  border-radius: 0;
+  background-color: #f7f7f7;
+  color: #202020;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #000; /* same hard-edged shadow trick as the panel */
+}
+
+#restartBtn:hover {
+  background-color: #e0e0e0;
+}
+
+/* Pressing the button moves it into its own shadow — a common
+   pixel-UI way to fake a physical "button press". */
+#restartBtn:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.instructions {
+  margin: 12px 0 0;
+  font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+  color: #555;
+}
+
+/* Utility class used by JS to show/hide the Game Over panel.
+   !important ensures this always wins over the more specific
+   "#gameOverMessage { display: flex }" rule above. */
+.hidden {
+  display: none !important;
+}
+
+/* ==================== Small-screen tweaks ==================== */
+/* Most of the responsiveness above already comes from % widths and
+   clamp(); this just tightens padding further on very narrow phones. */
+@media (max-width: 420px) {
+  .game-container {
+    padding: 10px;
+  }
+
+  .score-board {
+    padding: 5px 8px;
+  }
+}

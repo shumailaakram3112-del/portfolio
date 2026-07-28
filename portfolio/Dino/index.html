@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Dino Game</title>
+  <link rel="stylesheet" href="dino-style.css" />
+</head>
+<body>
+
+  <div class="game-container">
+    <h1>Dino Run</h1>
+
+    <!-- Score board: current score and best (high) score -->
+    <div class="score-board">
+      <span>Score: <span id="score">0</span></span>
+      <span>High Score: <span id="highScore">0</span></span>
+    </div>
+
+    <!-- "screen" wraps the canvas + game-over panel so the panel can be
+         positioned exactly on top of the canvas later, using CSS. -->
+    <div class="screen">
+      <!-- This is where the dinosaur, ground, and obstacles get drawn -->
+      <canvas id="gameCanvas" width="600" height="200"></canvas>
+
+      <!-- Hidden until JS shows it when the game ends -->
+      <div id="gameOverMessage" class="hidden">
+        <p>Game Over!</p>
+        <button id="restartBtn">Restart</button>
+      </div>
+    </div>
+
+    <p class="instructions">Press Space / ↑ to jump, ↓ to duck</p>
+  </div>
+
+  <!-- Loaded last so the HTML elements above already exist when this runs -->
+  <script src="dino-script.js"></script>
+</body>
+</html>
