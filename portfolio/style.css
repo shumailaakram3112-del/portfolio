@@ -1,0 +1,117 @@
+/* ---------- Base setup ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0f1117;
+  color: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+}
+
+.site-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+
+.site-header p {
+  color: #a0a0a0;
+  font-size: 1.1rem;
+}
+
+/* ---------- Card grid ---------- */
+.card-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: #1a1d27;
+  border: 1px solid #2a2d3a;
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #6c5ce7;
+  box-shadow: 0 12px 30px rgba(108, 92, 231, 0.35);
+}
+
+.card:active {
+  transform: translateY(-4px) scale(1.0);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  transition: transform 0.25s ease;
+}
+
+.card:hover .card-icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-link {
+  display: inline-block;
+  color: #6c5ce7;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.25s ease;
+}
+
+.card:hover .card-link {
+  transform: translateX(4px);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #6b6b6b;
+  font-size: 0.85rem;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 480px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    padding: 2rem 1rem 1.5rem;
+  }
+}

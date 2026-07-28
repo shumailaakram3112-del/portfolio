@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+ <script>
+  // prime number 1
+function prime(value) {
+  if (value <= 1) return false;
+
+  for (let index = 2; index <= Math.sqrt(value); index++) {
+    if (value % index === 0) {
+      return false;
+    }
+  }
+
+  return true;
+} 
+
+// perfect squre 2
+function isPerfectSquare(num) {
+  let sqrt = Math.sqrt(num);
+
+  if (sqrt % 1 === 0) {
+    return true;
+  } else {
+    return false;
+  }
+}
+// print prime number upto the number 3
+let num = Number(prompt("Enter a number:"));
+
+for (let i = 2; i <= num; i++) {
+  let isPrime = true;
+
+  for (let j = 2; j <= Math.sqrt(i); j++) {
+    if (i % j === 0) {
+      isPrime = false;
+      break;
+    }
+  }
+
+  if (isPrime) {
+    console.log(i);
+  }
+} 
+// combination of for loop and for of to display array of object property 4
+const arr=[{name:"shumaila akram",height:5},{name:"sana",height:6}]
+let newarr=[]
+for (let index = 0; index < arr.length; index++) {
+for (const element of ["name"]) {
+newarr.push(arr[index][element])
+}
+  
+}
+console.log(newarr)
+// fibonacci series 5
+function fibonacci(n) {
+  let a = 0;
+  let b = 1;
+  let result=""
+
+  for (let i = 1; i <= n; i++) {
+  result += a
+
+    let next = a + b;
+    a = b;
+    b = next;
+  }
+  return result
+}
+
+fibonacci(7);
+console.log(fibonacci(7))
+// find mediam in array 6
+function mediam(arr) {
+  arr.sort((a,b)=>a-b)
+  console.log(arr)
+  let middle = Math.floor(arr.length/2)
+  if (arr.length % 2 ===0) {
+    return (arr[middle-1] + arr[middle])/2
+  } else {
+    return arr[middle]
+  }
+}
+console.log(mediam([1,8,3,4,3,5]))
+// capital first laterr of word 7
+function capital(str) {
+  let b = str.split(" ")
+  console.log(b)
+  let result = [];
+
+  for (let index = 0; index < b.length; index++) {
+   result.push( b[index].charAt(0).toUpperCase() + b[index].slice(1))
+  }
+  return result.join(" ")
+}
+console.log(capital("my name is shumaila"))
+
+// count down 8
+function countdown(nbr) {
+
+for (let index = nbr; index >=1; index--) {
+  setTimeout(() => {
+   document.getElementById("demo").innerHTML = index
+    
+  },(nbr - index)*1000);
+
+
+}
+
+}
+
+ console.log(countdown(7))
+//  in alternative order 9
+ function even(arr,arr1) {
+  let maxlength = Math.max(arr.length,arr1.length)
+  let result= []
+  for (let index = 0; index < maxlength; index++) {
+  if(index < arr.length){
+    result.push(arr[index])
+    }
+    if(index < arr1.length){
+    result.push(arr1[index])
+    
+    }
+  }
+  return result
+}
+
+console.log(even([1,2,3,4,5,6],["a","b"]))
+// frequent char in object show 10
+function name(str) {
+   let obj ={}
+   for (let index = 0; index < str.length; index++) {
+    let char = str[index]
+    
+    if (obj[char]) {
+      obj[char]++
+    } else {
+      obj[char] = 1
+    }
+   }
+   let max = 0
+   result = 0
+for (const key in obj) {
+  
+  if (obj[key]>max) {
+    max = obj[key]
+    result = key
+  }
+  
+}
+return {max,result}
+}
+name("shumaila")
+ console.log( name("shumaila"))
+//  most frequent element in array
+ function reverse(arr) {
+  let count = {}
+  let max = 0
+  let result = 0
+  for (let index = 0; index < arr.length; index++) {
+  let element = arr[index]
+  if (count[element]) {
+    count[element]++
+  } else {
+    count[element] = 1
+  }
+  if(count[element]> max){
+    max = count[element]
+    result = element
+  }
+    
+  }
+return result
+}
+console.log(reverse([3, 1, 5, 3, 2, 1, 5, 5, 4]))
+// messing number find 11
+  let b =[10,11,12,13,14,15,16,17,18,19,20]
+ let numb = "10 11 12 13 14  17 18 19 20"
+let arr1 = numb.split(" ")
+// console.log(arr)
+let result= []
+for (let index = 0; index <= arr1.length; index++) {
+if (!arr1.includes((String(b[index])))) {
+
+ result.push(b[index]) 
+}
+console.log(result)
+  }
+  // remove space from key return obj 12
+  const person = 
+{'S  001': ['Math', 'Science'],
+ 'S    002': ['Math', 'English']
+}
+let resul = {}
+for (const key in person) {
+ let newkey = key.replace(/\s/g,"")
+ resul[newkey] = person[key]
+  
+  
+}
+console.log(resul)
+
+// find divisible by gcd rule
+function divisible(a,b) {
+while (b !==0) {
+  let temp = b
+  b = a%b
+  a = temp
+}
+return a
+}
+console.log(divisible(24,36))
+// valid email
+function isValidEmail(email) {
+  let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return pattern.test(email);
+}
+
+console.log(isValidEmail("john.doe@example.com")); // true
+// quick sort
+function quickSort(arr) {
+  if (arr.length <= 1) {
+    return arr;
+  }
+
+  let pivot = arr[arr.length - 1];
+  let left = [];
+  let right = [];
+
+  for (let i = 0; i < arr.length - 1; i++) {
+    if (arr[i] < pivot) {
+      left.push(arr[i]);
+    } else {
+      right.push(arr[i]);
+    }
+  }
+
+  return [...quickSort(left), pivot, ...quickSort(right)];
+}
+
+console.log(quickSort([5, 3, 8, 1, 2]));
+// ignore all , space str is plaindrom
+function isPalindromeIgnoreNonAlphanumeric(str) {
+  let cleanStr = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  let reversed = cleanStr.split("").reverse().join("");
+
+  return cleanStr === reversed;
+}
+
+console.log(isPalindromeIgnoreNonAlphanumeric("A man, a plan, a canal, Panama!"));
+// fisherYatesShuffle method
+function fisherYatesShuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+
+    // Swap arr[i] and arr[j]
+    let temp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = temp;
+    
+  }
+
+  return arr;
+}
+
+console.log(fisherYatesShuffle([1, 2, 3, 4, 5, 6]));
+  </script>  
+ </script> 
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"C:\\\\Users\\\\Latitude\\\\Desktop\\\\pratice.html\\\\index.html\")"
+    ]
+  }
+}

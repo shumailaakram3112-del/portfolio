@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Practice</title>
+</head>
+<body>
+
+<h2>JavaScript Practice Questions</h2>
+
+<pre id="output"></pre>
+
+<script>
+
+// 1. GCD using Euclid's Algorithm
+function findGCD(a, b) {
+
+    while (b !== 0) {
+        let temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    return a;
+}
+
+
+// 2. Most Frequent Element
+function mostFrequentElement(arr) {
+
+    let count = {};
+    let maxCount = 0;
+    let result;
+
+    for (let i = 0; i < arr.length; i++) {
+
+        let element = arr[i];
+
+        if (count[element]) {
+            count[element]++;
+        } else {
+            count[element] = 1;
+        }
+
+        if (count[element] > maxCount) {
+            maxCount = count[element];
+            result = element;
+        }
+    }
+
+    return result;
+}
+
+
+// 3. Reverse Words
+function reverseWords(str) {
+
+    return str.split(" ").reverse().join(" ");
+
+}
+
+
+// 4. Remove Falsy Values
+function removeFalsyValues(arr) {
+
+    return arr.filter(Boolean);
+
+}
+
+
+// 5. Find Median
+function findMedian(arr) {
+
+    arr.sort((a, b) => a - b);
+
+    let middle = Math.floor(arr.length / 2);
+
+    if (arr.length % 2 === 0) {
+        return (arr[middle - 1] + arr[middle]) / 2;
+    }
+
+    return arr[middle];
+}
+
+
+// Display Output
+let output = `
+1. GCD of 24 and 36
+${findGCD(24,36)}
+
+2. Most Frequent Element
+${mostFrequentElement([3,1,5,3,2,1,5,5,4])}
+
+3. Reverse Words
+${reverseWords("Hello, how are you?")}
+
+4. Remove Falsy Values
+${JSON.stringify(removeFalsyValues([0,1,false,true,"","hello",null,undefined,NaN]))}
+
+5. Median
+${findMedian([3,1,7,4,2])}
+`;
+
+document.getElementById("output").textContent = output;
+
+console.log(output);
+
+</script>
+
+</body>
+</html>

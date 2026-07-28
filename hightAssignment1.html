@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Practice</title>
+</head>
+<body>
+
+<h2>JavaScript Practice Questions</h2>
+
+<pre id="output"></pre>
+
+<script>
+// 1. Factorial using Recursion
+function factorialRecursive(n) {
+  if (n === 0 || n === 1) {
+    return 1;
+  }
+
+  return n * factorialRecursive(n - 1);
+}
+
+// 2. Fibonacci Sequence
+function fibonacciSequence(n) {
+  let result = [];
+
+  for (let i = 0; i < n; i++) {
+    if (i === 0) {
+      result.push(0);
+    } else if (i === 1) {
+      result.push(1);
+    } else {
+      result.push(result[i - 1] + result[i - 2]);
+    }
+  }
+
+  return result;
+}
+
+// 3. Longest Common Prefix
+function longestCommonPrefix(arr) {
+  let prefix = arr[0];
+
+  for (let i = 1; i < arr.length; i++) {
+    while (!arr[i].startsWith(prefix)) {
+      prefix = prefix.slice(0, -1);
+
+      if (prefix === "") {
+        return "";
+      }
+    }
+  }
+
+  return prefix;
+}
+
+// 4. Title Case
+function toTitleCase(str) {
+  return str
+    .split(" ")
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+// 5. First Non-Repeating Character
+function firstNonRepeatingCharacter(str) {
+  for (let i = 0; i < str.length; i++) {
+    let count = 0;
+
+    for (let j = 0; j < str.length; j++) {
+      if (str[i] === str[j]) {
+        count++;
+      }
+    }
+
+    if (count === 1) {
+      return str[i];
+    }
+  }
+
+  return null;
+}
+
+let output = `
+1. Factorial of 5:
+${factorialRecursive(5)}
+
+2. Fibonacci Sequence (6 terms):
+${fibonacciSequence(6)}
+
+3. Longest Common Prefix:
+${longestCommonPrefix(["apple", "app", "april"])}
+
+4. Title Case:
+${toTitleCase("the quick brown fox")}
+
+5. First Non-Repeating Character:
+${firstNonRepeatingCharacter("abacddbe")}
+`;
+
+document.getElementById("output").textContent = output;
+
+console.log(output);
+</script>
+
+</body>
+</html>

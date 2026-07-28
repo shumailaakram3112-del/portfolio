@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Practice</title>
+</head>
+<body>
+
+<h2>JavaScript Practice</h2>
+
+<pre id="output"></pre>
+
+<script>
+
+// 1. Longest Common Subsequence (LCS)
+function longestCommonSubsequence(str1, str2) {
+    let m = str1.length;
+    let n = str2.length;
+
+    let dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(""));
+
+    for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+            if (str1[i - 1] === str2[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1] + str1[i - 1];
+            } else {
+                dp[i][j] =
+                    dp[i - 1][j].length > dp[i][j - 1].length
+                        ? dp[i - 1][j]
+                        : dp[i][j - 1];
+            }
+        }
+    }
+
+    return dp[m][n];
+}
+
+
+// 2. Find Substring (index of first occurrence)
+function boyerMooreSearch(text, pattern) {
+    return text.indexOf(pattern);
+}
+
+
+// 3. Maximum Sum Subarray (Kadane's Algorithm)
+function maxSubarraySum(arr) {
+
+    let maxSum = arr[0];
+    let currentSum = arr[0];
+
+    for (let i = 1; i < arr.length; i++) {
+
+        currentSum = Math.max(arr[i], currentSum + arr[i]);
+
+        maxSum = Math.max(maxSum, currentSum);
+    }
+
+    return maxSum;
+}
+
+
+// 4. Fibonacci Sequence
+function fibonacciSequence(n) {
+
+    let result = [];
+
+    for (let i = 0; i < n; i++) {
+
+        if (i === 0) {
+            result.push(0);
+        } else if (i === 1) {
+            result.push(1);
+        } else {
+            result.push(result[i - 1] + result[i - 2]);
+        }
+
+    }
+
+    return result;
+}
+
+
+// 5. Reverse Array
+function reverseArray(arr) {
+
+    let result = [];
+
+    for (let i = arr.length - 1; i >= 0; i--) {
+        result.push(arr[i]);
+    }
+
+    return result;
+}
+
+
+
+// Display Results
+let output = `
+1. Longest Common Subsequence
+${longestCommonSubsequence("AGGTAB", "GXTXAYB")}
+
+2. Substring Search
+${boyerMooreSearch("ABABCABAB", "ABAB")}
+
+3. Maximum Sum Subarray
+${maxSubarraySum([-2,1,-3,4,-1,2,1,-5,4])}
+
+4. Fibonacci Sequence (6 Terms)
+${JSON.stringify(fibonacciSequence(6))}
+
+5. Reverse Array
+${JSON.stringify(reverseArray([1,2,3,4,5]))}
+`;
+
+document.getElementById("output").textContent = output;
+
+console.log(output);
+
+</script>
+
+</body>
+</html>

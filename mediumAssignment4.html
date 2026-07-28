@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Practice</title>
+</head>
+<body>
+
+<h2>JavaScript Practice Questions</h2>
+
+<pre id="output"></pre>
+
+<script>
+
+// 1. Insertion Sort
+function insertionSort(arr) {
+
+    for (let i = 1; i < arr.length; i++) {
+
+        let key = arr[i];
+        let j = i - 1;
+
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+
+        arr[j + 1] = key;
+    }
+
+    return arr;
+}
+
+
+// 2. Count Vowels
+function countVowels(str) {
+
+    let vowels = "aeiouAEIOU";
+    let count = 0;
+
+    for (let i = 0; i < str.length; i++) {
+        if (vowels.includes(str[i])) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+
+// 3. Validate Email
+function isValidEmail(email) {
+
+    let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    return pattern.test(email);
+}
+
+
+// 4. Find Second Largest
+function findSecondLargest(arr) {
+
+    let largest = -Infinity;
+    let secondLargest = -Infinity;
+
+    for (let i = 0; i < arr.length; i++) {
+
+        if (arr[i] > largest) {
+            secondLargest = largest;
+            largest = arr[i];
+        }
+        else if (arr[i] > secondLargest && arr[i] !== largest) {
+            secondLargest = arr[i];
+        }
+
+    }
+
+    return secondLargest;
+}
+
+
+// 5. Quick Sort
+function quickSort(arr) {
+
+    if (arr.length <= 1) {
+        return arr;
+    }
+
+    let pivot = arr[arr.length - 1];
+    let left = [];
+    let right = [];
+
+    for (let i = 0; i < arr.length - 1; i++) {
+
+        if (arr[i] < pivot) {
+            left.push(arr[i]);
+        } else {
+            right.push(arr[i]);
+        }
+
+    }
+
+    return [...quickSort(left), pivot, ...quickSort(right)];
+}
+
+
+// Display Output
+let output = `
+1. Insertion Sort
+${JSON.stringify(insertionSort([5,3,8,1,2]))}
+
+2. Count Vowels
+${countVowels("Hello, how are you?")}
+
+3. Valid Email
+${isValidEmail("john.doe@example.com")}
+
+4. Second Largest
+${findSecondLargest([3,1,7,4,2])}
+
+5. Quick Sort
+${JSON.stringify(quickSort([5,3,8,1,2]))}
+`;
+
+document.getElementById("output").textContent = output;
+
+console.log(output);
+
+</script>
+
+</body>
+</html>
